@@ -14,8 +14,8 @@ apron and face dusted white, one glowing eye squinting with pride, the
 other wide and sparkling. It stands tiptoe on the overturned, still-spilling
 flour sack, using the enemy as a winner's podium, counter-leaning under a
 hilariously lopsided sourdough loaf bigger than itself. The loaf sags over
-the edge of its board; an oven mitt worn as a tilted crown completes the
-coronation. Warm window light, a glowing oven, steam curling off the crust:
+the edge of its board; a floury handprint wiped on its apron pocket signs
+the victory. Warm window light, a glowing oven, steam curling off the crust:
 one glance, one punchline.
 
 ## How it works

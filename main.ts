@@ -2,8 +2,10 @@
 // Deterministic, dependency-free rasterizer: signed-distance shapes with
 // analytic anti-aliasing, painter's order, own PNG encoder (node:zlib only).
 // Scene: the robot stands tiptoe on the overturned flour sack that beat it,
-// counter-leaning under a lopsided loaf bigger than itself, oven mitt worn
-// as a tilted crown. One glance, one punchline.
+// counter-leaning under a lopsided loaf bigger than itself — apron, face,
+// shoulders, arms and legs all dusted white from the fight. One glance,
+// one punchline. (v2: flour on the baker strengthened; mitt-crown removed
+// for clarity — see FUNNEL.md revision note.)
 import { mkdirSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 import { join } from "node:path";
@@ -266,10 +268,33 @@ fill(350, 595, 580, 810, apron, (x, y) => {
   const dust = clamp01(hash(x >> 3, y >> 3) - 0.5) * 0.65;
   return mix(lit(TEAL, 410, 636, 380)(x, y, 0), FLOUR, dust * 0.62);
 }, 1, 2);
+// Flour worked INTO the apron: big irregular smears clipped to the apron
+// shape so the silhouette stays clean, but the teal reads dusted white
+// even at thumbnail size. Chest wipe, side wipe, hem dusting.
+const apronFlour = uni(
+  ellipse(418, 668, 54, 21, -0.18), ellipse(514, 700, 34, 16, 0.25),
+  ellipse(400, 744, 30, 27, 0.30), ellipse(492, 780, 46, 14, -0.10),
+  ellipse(392, 702, 19, 17, 0.15), ellipse(530, 652, 24, 13, -0.3),
+);
+fill(350, 595, 580, 810, (x, y) => Math.max(apron(x, y) + 4, apronFlour(x, y)),
+  FLOUR, 0.82, 7);
+for (const [sx, sy, sr] of [
+  [398, 640, 13], [482, 648, 10], [532, 726, 12], [438, 788, 11], [372, 736, 9],
+] as Array<[number, number, number]>) {
+  fill(sx - sr - 4, sy - sr - 4, sx + sr + 4, sy + sr + 4,
+    (x, y) => Math.max(apron(x, y) + 4, ellipse(sx, sy, sr, sr * 0.75, 0.3)(x, y)),
+    FLOUR, 0.9, 4);
+}
 fill(350, 595, 580, 652, capsule(398, 624, 528, 608, 9), TEAL_D, 1, 2); // apron strap
 fill(420, 702, 520, 780, rbox(470, 741, 42, 32, 12, -0.08), TEAL_D, 1, 2); // pocket
 fill(478, 648, 545, 746, capsule(512, 736, 528, 664, 8), WOOD, 1, 2);      // spoon handle
 fill(498, 626, 560, 688, ellipse(529, 656, 21, 28, 0.2), lit(WOOD, 520, 638, 120), 1, 2);
+// A floury handprint wiped on the pocket — the baker signed its own apron.
+fill(440, 724, 496, 778, ellipse(468, 752, 17, 19, -0.15), FLOUR, 0.92, 3.5);
+for (const [fx, fy] of [[452, 722], [464, 718], [477, 719], [488, 724]] as Array<[number, number]>) {
+  fill(fx - 10, fy - 10, fx + 10, fy + 26, capsule(fx, fy + 16, fx, fy, 5.5), FLOUR, 0.92, 3);
+}
+fill(430, 730, 460, 764, capsule(454, 754, 442, 740, 6), FLOUR, 0.92, 3); // thumb
 // Belly button light, glowing with pride.
 glow(405, 678, 40, EYE, 0.5);
 fill(386, 659, 426, 698, ellipse(405, 678, 14, 14), EYE, 1, 2);
@@ -284,6 +309,16 @@ for (const arm of [armL, armR]) {
 // Shoulder caps.
 fill(320, 592, 425, 689, ellipse(371, 640, 44, 44), lit(TEAL, 349, 612, 200), 1, 2);
 fill(502, 587, 602, 684, ellipse(551, 634, 44, 44), lit(TEAL, 529, 606, 200), 1, 2);
+// Flour on the baker, not just the kitchen: dusted teal shoulder caps,
+// white smears up both forearms and elbows, and on both legs.
+fill(322, 626, 404, 682, ellipse(362, 654, 30, 16, -0.4), FLOUR, 0.85, 6);
+fill(518, 620, 600, 676, ellipse(558, 648, 29, 15, 0.35), FLOUR, 0.85, 6);
+fill(246, 408, 318, 520, ellipse(282, 464, 24, 46, 0.10), FLOUR, 0.8, 7);
+fill(622, 408, 692, 520, ellipse(656, 464, 23, 44, -0.10), FLOUR, 0.8, 7);
+fill(252, 512, 330, 568, ellipse(292, 540, 27, 20, 0.3), FLOUR, 0.75, 7);
+fill(606, 510, 682, 566, ellipse(642, 538, 26, 19, -0.3), FLOUR, 0.75, 7);
+fill(394, 776, 454, 826, ellipse(424, 801, 21, 19, 0.1), FLOUR, 0.85, 6);
+fill(532, 690, 612, 744, ellipse(572, 717, 31, 16, -0.5), FLOUR, 0.85, 6);
 
 // Head: big, round, hopeful — the charm carrier. Tilted toward the loaf.
 const head = ellipse(452, 518, 158, 138, -0.07);
@@ -316,27 +351,42 @@ fill(424, 575, 490, 620, ellipse(457, 600, 27, 17), [0.96, 0.48, 0.44], 1, 3);
 fill(322, 540, 408, 612, ellipse(364, 576, 36, 25, -0.15), [0.97, 0.55, 0.42], 0.7, 12);
 fill(505, 524, 592, 597, ellipse(548, 560, 36, 25, -0.15), [0.97, 0.55, 0.42], 0.7, 12);
 fill(518, 518, 592, 578, ellipse(556, 548, 26, 17, -0.3), FLOUR, 0.65, 9);
-// Flour dusting: a white cap patch on the forehead, a few specks on screen.
+// Face dusted white, properly: forehead, both cheeks and jaw carry big
+// soft flour smears over the dark screen (clipped to it), while the eyes
+// and smile stay clean and glowing. This is the brief's "face dusted
+// white" made readable at a glance, not a faint forehead band.
+const faceFlour = uni(
+  ellipse(455, 440, 88, 27, -0.08), ellipse(398, 456, 48, 20, 0.20),
+  ellipse(516, 452, 44, 18, -0.25), ellipse(358, 592, 36, 21, -0.25),
+  ellipse(554, 566, 38, 24, -0.30), ellipse(516, 608, 34, 15, -0.20),
+  ellipse(404, 618, 36, 14, 0.15), ellipse(580, 532, 20, 26, -0.2),
+  ellipse(338, 548, 18, 28, 0.25),
+);
+fill(320, 405, 595, 640, (x, y) => Math.max(screen(x, y) + 3, faceFlour(x, y)),
+  FLOUR, 0.92, 8);
+fill(430, 492, 476, 552, ellipse(452, 522, 15, 25, 0.1), FLOUR, 0.5, 7); // nose dust
+// Flour cap patch on the cream forehead above the screen, joining the
+// screen dusting into one dusted-white brow.
 fill(330, 378, 560, 472, ellipse(445, 420, 100, 38, -0.12), FLOUR, 0.85, 10);
 fill(360, 395, 520, 460, ellipse(438, 426, 66, 27, 0.15), FLOUR, 0.88, 8);
-for (let i = 0; i < 18; i++) {
-  const fx = 350 + hash(i, 7) * 215;
-  const fy = 440 + hash(i, 13) * 150;
-  if (Math.abs(fx - 399) < 52 && Math.abs(fy - 510) < 58) continue; // keep eye clean
-  const fr = 2 + hash(i, 29) * 3.5;
+for (let i = 0; i < 22; i++) {
+  const fx = 345 + hash(i, 7) * 225;
+  const fy = 438 + hash(i, 13) * 165;
+  if (Math.abs(fx - 399) < 54 && Math.abs(fy - 510) < 60) continue; // keep eye clean
+  if (Math.abs(fx - 512) < 52 && Math.abs(fy - 505) < 48) continue; // keep squint clean
+  if (Math.abs(fx - 455) < 52 && Math.abs(fy - 585) < 42) continue; // keep smile clean
+  const fr = 2.5 + hash(i, 29) * 4;
   fill(fx - fr - 2, fy - fr - 2, fx + fr + 2, fy + fr + 2,
-    ellipse(fx, fy, fr, fr * 0.8), FLOUR, 0.8, 2);
+    ellipse(fx, fy, fr, fr * 0.8), FLOUR, 0.9, 2);
 }
-// Oven mitt worn as a crown, slipped jauntily over the left ear —
-// the coronation of the baker, slightly askew from the effort.
-const mitt = uni(ellipse(278, 446, 50, 68, -0.28), ellipse(326, 478, 27, 34, -0.45));
-fill(200, 355, 385, 550, (x, y) => mitt(x, y) - 6, INK, 1, 2);
-fill(200, 355, 385, 550, mitt, (x, y) => {
-  const stripe = Math.sin((x + y * 0.6) / 16) > 0.25 ? 1 : 0.84;
-  return shade(lit(RED, 250, 398, 280)(x, y, 0), stripe);
-}, 1, 2);
-fill(215, 488, 345, 552, rbox(280, 520, 52, 21, 12, -0.28), shade(RED, 0.7), 1, 2); // mitt cuff
-fill(228, 388, 322, 466, ellipse(275, 427, 34, 26, -0.28), FLOUR, 0.45, 10);       // flour on mitt
+// v2 clarity call: the oven-mitt "crown" is REMOVED. There is no room
+// for a crown between head and board, and slipped over the ear it read
+// as a hanging red blob at thumbnail size (Verifier finding, confirmed
+// on re-render with a clearer thumb/cuff — still a signpost, not a mitt).
+// The clean silhouette and the flour-dusted baker carry the joke now.
+// Flour dusting on the teal ear caps instead, where it reads instantly.
+fill(268, 486, 338, 548, ellipse(300, 514, 26, 20, 0.25), FLOUR, 0.7, 7);
+fill(568, 472, 638, 534, ellipse(600, 500, 25, 19, -0.2), FLOUR, 0.7, 7);
 
 // ------------------------------------------------------------ board + loaf
 // The board tilts down to the right; the loaf is already sliding that way.

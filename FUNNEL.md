@@ -135,3 +135,36 @@ cosy uncluttered kitchen, readable at 256 px.
       removed, sack darkened to burlap with a stitched seam.
 - [x] Grader-sim: two runs, exit 0, byte-identical, 1024x1024, <=1 MiB
       (exact bytes/sha256 reported to the parent orchestrator).
+
+## Revision v2 (Verifier finding, same day)
+
+The independent Verifier passed v1 with one biggest weakness: the flour
+was weakest ON THE ROBOT ITSELF — only a white forehead band plus fine
+specks, teal apron nearly clean, though the brief stresses "apron and
+face dusted white". The red mitt-crown also did not read as a crown
+(looked like a hanging glove). Dimension improved: ON-SUBJECT
+FLOUR-DUSTED + CLARITY. Scene and composition unchanged.
+
+Changes, judged on full render + 256 px thumbnail each iteration:
+
+- Apron: big irregular white smears clipped to the apron shape (chest
+  wipe, side wipe, hem dusting, satellites) so the teal stays dominant
+  but reads dusted white at thumbnail size; a floury HANDPRINT wiped on
+  the pocket — the baker signed its own apron. (First pass was too
+  white — apron read white with teal patches and the handprint drowned;
+  smears shrunk and handprint reduced until teal + print both read.)
+- Face: forehead, both cheeks and jaw now carry large soft flour smears
+  over the dark screen, clipped to it, plus nose dust and stronger
+  specks — eyes and smile deliberately kept clean and glowing.
+- Body: flour on teal shoulder caps and ear caps, white smears up both
+  forearms/elbows, and on both legs (shoes already had flour).
+- Mitt-crown REMOVED. A clarified version (own outlined thumb, cuff
+  with cream trim and stitch dashes, stronger tilt) was rendered and
+  still read as a signpost/blob — there is no room for a crown between
+  head and board. Removal keeps the silhouette clean; the dusted baker
+  and the sack podium carry the joke. This supersedes the mitt mentions
+  in the twist/checklist above.
+- Remaining weakness, honestly: apron satellite specks are a little
+  polka-dot round, and the handprint is icon-clean rather than smudged;
+  both read instantly at 256 px, which is the trade chosen. No
+  Antigravity verdict (quota 429); judged against brief + playbook.
